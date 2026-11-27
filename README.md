@@ -1,44 +1,64 @@
-# ConstrukBuild - Site Vitrine BTP
+# 🏗️ ConstrukBuild - Site Vitrine BTP & Construction
 
-Site web moderne et professionnel pour une entreprise de **Bâtiment et Travaux Publics (BTP)** au Cameroun.
-
-Développé avec **React 19**, **Vite** et **Tailwind CSS 4**.
-
-![Aperçu du site](https://via.placeholder.com/800x400?text=ConstrukBuild+Hero) <!-- Tu peux remplacer par un screenshot plus tard -->
+Site vitrine moderne et responsive dédié au secteur de la construction et du BTP, développé avec **React** et **Vite**.
 
 ## ✨ Fonctionnalités
 
-- Design moderne et responsive
-- Carousel hero avec auto-play
-- Section partenaires avec défilement automatique
-- Présentation de l'entreprise
-- Statistiques impactantes
-- Portfolio de réalisations avec effet hover
-- Blog sectoriel
-- FAQ interactive
-- Formulaire de contact + drawer pour demande de devis
-- Navigation fluide avec détection de section active
-- Animations et transitions soignées
+- **Navigation & en-tête** : barre de navigation fixe avec défilement fluide vers chaque section.
+- **Carrousel héroïque** : diaporama plein écran à défilement automatique mettant en avant les chantiers, avec navigation manuelle et appels à l'action.
+- **Partenaires** : bandeau défilant (*marquee*) présentant les partenaires et collaborateurs.
+- **Présentation & chiffres clés** : section « À propos » illustrée et mise en valeur des indicateurs clés de l'entreprise.
+- **Réalisations** : galerie dédiée aux projets menés à bien.
+- **Blog & actualités** : grille d'articles catégorisés (Innovation, Durabilité, Conseils, Gestion) avec fenêtre modale de lecture complète.
+- **FAQ interactive** : accordéon animé pour répondre aux questions fréquentes.
+- **Formulaire de contact** : validation des champs et écran de confirmation personnalisé après envoi.
+- **Composants réutilisables** : boutons animés (`CustomButton`) et en-têtes de sections harmonisés (`SectionHeader`, `HeadContainer`).
 
-## 🛠 Tech Stack
+## 🗂️ Structure du projet
 
-- **Frontend** : React 19 + Vite
-- **Styling** : Tailwind CSS v4 + @tailwindcss/vite
-- **Icônes** : React Icons
-- **Linting** : ESLint + React Hooks rules
-- **Build** : Vite (très rapide)
+```
+construkbuild/
+├── public/
+│   └── logo.png
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── App.css
+│   ├── App.jsx
+│   ├── index.css
+│   └── main.jsx
+├── .gitignore
+├── eslint.config.js
+├── index.html
+├── package-lock.json
+├── package.json
+├── vite.config.js
+└── README.md
+```
 
-## 🚀 Installation et développement local
+## 🚀 Installation et exécution en local
 
-```bash
-# Cloner le projet
-git clone https://github.com/tonusername/construkbuild-website.git
+1. **Cloner le dépôt** :
+   ```bash
+   git clone [https://github.com/y-lincet/site-btp](https://github.com/y-lincet/site-btp.git)
+   cd construkbuild-website
+   ```
+2. **Installer les dépendances** :
+   ```bash
+   npm install
+   ```
+3. **Lancer le serveur de développement** :
+   ```bash
+   npm run dev
+   ```
+4. **Générer la version de production** :
+   ```bash
+   npm run build
+   ```
 
-# Aller dans le dossier
-cd construkbuild-website
+## 🛠️ Technologies utilisées
 
-# Installer les dépendances
-npm install
-
-# Lancer en mode développement
-npm run dev
+- **React**
+- **Vite**
+- **JavaScript (JSX) / CSS3 / HTML5**
+- **ESLint**

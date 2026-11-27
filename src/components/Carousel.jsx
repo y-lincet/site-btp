@@ -2,26 +2,28 @@ import { useState, useEffect } from "react";
 import { HiOutlineArrowNarrowLeft, HiOutlineArrowNarrowRight } from "react-icons/hi";
 import CustomButton from "./CustomButton";
 
-// 1. Importation des images
 import hero1 from "../assets/hero-chantier-1.jpg";
 import hero2 from "../assets/hero-chantier-2.jpg";
 import hero3 from "../assets/hero-chantier-3.jpg";
 
 const slides = [
   {
-    src: hero1, // On utilise la variable importée ici
+    src: hero1,
     title: "Bâtissons l'avenir ensemble",
-    description: "Forts de notre expertise en bâtiment et travaux publics, nous réalisons des projets solides et durables.",
+    description:
+      "Forts de notre expertise en bâtiment et travaux publics, nous réalisons des projets solides et durables.",
   },
   {
     src: hero2,
     title: "Structures Solides, Futur Durable",
-    description: "De la construction neuve à la rénovation, nous garantissons qualité, sécurité et respect des délais.",
+    description:
+      "De la construction neuve à la rénovation, nous garantissons qualité, sécurité et respect des délais.",
   },
   {
     src: hero3,
     title: "Votre satisfaction, notre priorité",
-    description: "Des solutions sur mesure adaptées à vos besoins, conformes aux normes les plus exigeantes.",
+    description:
+      "Des solutions sur mesure adaptées à vos besoins, conformes aux normes les plus exigeantes.",
   },
 ];
 
@@ -38,6 +40,14 @@ const Carousel = () => {
   const nextSlide = () => setCurrentIndex((prev) => (prev + 1) % slides.length);
   const prevSlide = () => setCurrentIndex((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
 
+  const scrollToSection = (id) => {
+    const target = document.getElementById(id);
+    if (target) {
+      const top = target.getBoundingClientRect().top + window.scrollY - 85;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
+
   return (
     <section id="accueil" className="relative w-full h-screen overflow-hidden bg-gray-950">
       {slides.map((slide, index) => {
@@ -47,11 +57,11 @@ const Carousel = () => {
           <div
             key={index}
             className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              isActive ? "opacity-100 z-10" : "opacity-0 z-0"
+              isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
             }`}
           >
             <img
-              src={slide.src} // Ici, slide.src contient maintenant le bon chemin généré par Vite
+              src={slide.src}
               alt={slide.title}
               className="w-full h-full object-cover object-center"
             />
@@ -69,17 +79,19 @@ const Carousel = () => {
                     {slide.description}
                   </p>
 
-                  <div className={`flex flex-wrap gap-4 pt-2 transition-all duration-700 ${isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}>
-                    <CustomButton text="En savoir plus" />
+                  <div
+                    className={`flex flex-wrap gap-4 pt-2 transition-all duration-700 ${
+                      isActive ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
+                    }`}
+                  >
+                    <CustomButton
+                      text="En savoir plus"
+                      onClick={() => scrollToSection("a-propos")}
+                    />
                     <button
-                      onClick={() => {
-                        const realisationsSection = document.getElementById('realisations');
-                        if (realisationsSection) {
-                          const top = realisationsSection.getBoundingClientRect().top + window.scrollY - 85;
-                          window.scrollTo({ top, behavior: 'smooth' });
-                        }
-                      }}
-                      className="px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-widest border-1 border-white text-white hover:bg-white hover:text-gray-900 transition-all duration-300"
+                      type="button"
+                      onClick={() => scrollToSection("realisations")}
+                      className="px-8 py-3 rounded-full font-semibold text-sm uppercase tracking-widest border border-white text-white hover:bg-white hover:text-gray-900 transition-all duration-300 cursor-pointer"
                     >
                       Nos Réalisations
                     </button>
@@ -91,29 +103,33 @@ const Carousel = () => {
         );
       })}
 
-      {/* Navigation et Indicateurs restent identiques */}
+      {/* Flèches de navigation */}
       <button
+        type="button"
         onClick={prevSlide}
-        className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 text-white/50 z-30 p-3 rounded-full hover:bg-white/10 hover:text-white transition-all duration-300 hidden md:flex"
+        className="absolute left-4 md:left-6 top-1/2 -translate-y-1/2 text-white/50 z-30 p-3 rounded-full hover:bg-white/10 hover:text-white transition-all duration-300 hidden md:flex cursor-pointer"
         aria-label="Slide précédente"
       >
         <HiOutlineArrowNarrowLeft className="size-9" />
       </button>
 
       <button
+        type="button"
         onClick={nextSlide}
-        className="absolute right-4 md:right-6 top-1/2 -translate-y-1/2 text-white/50 z-30 p-3 rounded-full hover:bg-white/10 hover:text-white transition-all duration-300 hidden md:flex"
+        className="absolute right-4 md:right-6 top-1/2 -translate-y-1/2 text-white/50 z-30 p-3 rounded-full hover:bg-white/10 hover:text-white transition-all duration-300 hidden md:flex cursor-pointer"
         aria-label="Slide suivante"
       >
         <HiOutlineArrowNarrowRight className="size-9" />
       </button>
 
+      {/* Indicateurs */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex gap-3">
         {slides.map((_, index) => (
           <button
+            type="button"
             key={index}
             onClick={() => setCurrentIndex(index)}
-            className={`transition-all duration-300 rounded-full ${
+            className={`transition-all duration-300 rounded-full cursor-pointer ${
               currentIndex === index ? "w-8 h-2 bg-blue-400" : "w-2 h-2 bg-white/40 hover:bg-white/70"
             }`}
             aria-label={`Aller à la slide ${index + 1}`}
