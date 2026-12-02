@@ -40,8 +40,8 @@ construkbuild/
 
 1. **Cloner le dépôt** :
    ```bash
-   git clone [https://github.com/y-lincet/site-btp](https://github.com/y-lincet/site-btp.git)
-   cd construkbuild-website
+   git clone https://github.com/y-lincet/site-btp.git construkbuild
+   cd construkbuild
    ```
 2. **Installer les dépendances** :
    ```bash
